@@ -1,0 +1,1358 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f7f7f1;
+    color: #183b2b;
+    overflow-x: hidden;
+}
+
+header {
+    height: 82px;
+    padding: 0 7%;
+    background: #153b2b;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    color: white;
+    text-decoration: none;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: #9bd5a5;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    color: #e2ece4;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #a8e0af;
+}
+
+.nav-button {
+    padding: 12px 19px;
+    border-radius: 5px;
+    background: #a6d5a7;
+    color: #153b2b;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 660px;
+    width: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 85px 9%;
+    color: white;
+    background:
+        linear-gradient(90deg, rgba(10,35,23,.94) 0%,
+        rgba(10,35,23,.76) 45%,
+        rgba(10,35,23,.18) 100%),
+        url("https://images.pexels.com/photos/6995380/pexels-photo-6995380.jpeg?auto=compress&cs=tinysrgb&w=1800")
+        center 48% / cover no-repeat;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.eyebrow {
+    color: #51845c;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.hero .eyebrow {
+    color: #b7e3b8;
+}
+
+.hero h1 {
+    font-size: clamp(48px, 6.5vw, 78px);
+    line-height: 1.05;
+    margin: 24px 0;
+    letter-spacing: -3px;
+}
+
+.hero h1 span {
+    color: #a6d5a7;
+}
+
+.hero-content > p {
+    max-width: 500px;
+    font-size: 17px;
+    line-height: 1.8;
+    color: #e1e9e1;
+    margin-bottom: 30px;
+}
+
+.hero-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 25px;
+    padding: 16px 23px;
+    background: #a6d5a7;
+    color: #153b2b;
+    text-decoration: none;
+    font-weight: 800;
+    border-radius: 5px;
+    transition: .3s;
+}
+
+.hero-button:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+.hero-note {
+    margin-top: 25px;
+    color: #d4e5d6;
+    font-size: 13px;
+}
+
+.hero-note span {
+    color: #9ed6a5;
+}
+
+.hero-caption {
+    position: absolute;
+    right: 7%;
+    bottom: 30px;
+    color: white;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* INTRO STRIP */
+
+.intro-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 32px 9%;
+    background: white;
+    gap: 25px;
+}
+
+.intro-strip div {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    column-gap: 12px;
+}
+
+.strip-number {
+    grid-row: span 2;
+    color: #6b9c70;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.intro-strip strong {
+    font-size: 15px;
+}
+
+.intro-strip small {
+    color: #78857b;
+    margin-top: 5px;
+}
+
+/* SECTION HEADINGS */
+
+.section-heading {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 45px;
+}
+
+.section-heading h2 {
+    font-size: clamp(29px, 4vw, 42px);
+    margin: 15px 0;
+    color: #183b2b;
+    letter-spacing: -1.5px;
+}
+
+.section-heading p {
+    color: #718076;
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+/* DETECTION */
+
+.detection {
+    padding: 95px 7%;
+    background: #f3f5ee;
+}
+
+.detection-panel {
+    max-width: 1250px;
+    margin: auto;
+    padding: 30px;
+    background: white;
+    border: 1px solid #e4e9df;
+    border-radius: 12px;
+    box-shadow: 0 12px 35px #1c382310;
+}
+
+.detection-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 23px;
+    border-bottom: 1px solid #e9eee7;
+}
+
+.detection-top strong {
+    font-size: 16px;
+}
+
+.live-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #4b9c61;
+    margin-right: 9px;
+}
+
+.mode-label {
+    font-size: 10px;
+    color: #69816d;
+    letter-spacing: 1px;
+    font-weight: 800;
+}
+
+.detection-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    padding-top: 25px;
+}
+
+.option-card {
+    padding: 25px;
+    border: 1px solid #e5ebe2;
+    background: #fbfcf9;
+    border-radius: 9px;
+    text-align: center;
+    min-width: 0;
+}
+
+.option-icon {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    background: #e3f0e2;
+    color: #27613b;
+    border-radius: 9px;
+    font-size: 25px;
+    margin: 0 auto 15px;
+}
+
+.option-card h3 {
+    font-size: 20px;
+    margin-bottom: 9px;
+}
+
+.option-card > p {
+    color: #77857a;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+#camera {
+    width: 100%;
+    height: 300px;
+    display: block;
+    object-fit: contain;
+    background: #17291f;
+    border-radius: 7px;
+    margin: 20px auto;
+}
+
+button {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 5px;
+    background: #24633d;
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    margin: 6px;
+    transition: .2s;
+}
+
+button:hover {
+    background: #143e29;
+    transform: translateY(-2px);
+}
+
+#stop-camera {
+    background: #68756b;
+}
+
+#stop-camera:hover {
+    background: #46554a;
+}
+
+#camera-status,
+#upload-status {
+    margin: 12px;
+    font-size: 12px;
+    color: #63806a;
+}
+
+.upload-area {
+    min-height: 210px;
+    margin: 20px 0;
+    padding: 25px;
+    border: 2px dashed #9dbb9b;
+    border-radius: 8px;
+    background: #f2f7ef;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    gap: 12px;
+}
+
+.upload-area:hover {
+    background: #e8f2e5;
+}
+
+.upload-symbol {
+    font-size: 40px;
+    color: #438251;
+}
+
+.upload-area strong {
+    font-size: 15px;
+}
+
+.upload-area small {
+    color: #7b897c;
+    font-size: 12px;
+}
+
+#image-upload {
+    display: none;
+}
+
+#image-preview {
+    display: none;
+    width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+    margin: 15px auto;
+    border-radius: 8px;
+}
+
+.result-panel {
+    margin-top: 25px;
+    padding: 25px;
+    background: #edf4e9;
+    border-left: 4px solid #4d8b56;
+    border-radius: 5px;
+}
+
+.result-tag {
+    font-size: 10px;
+    color: #52815a;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.result-panel h3 {
+    margin: 12px 0;
+}
+
+.result-panel p {
+    color: #6d7e70;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* CATEGORY CARDS */
+
+.categories {
+    padding: 95px 7%;
+    background: white;
+}
+
+.category-grid {
+    max-width: 1250px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+}
+
+.category-card {
+    min-height: 245px;
+    padding: 24px 19px;
+    border: 1px solid #e7eae3;
+    border-radius: 8px;
+    background: #fafbf8;
+    transition: .25s;
+}
+
+.category-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px #183b2b12;
+}
+
+.category-number {
+    color: #879688;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.material-symbol {
+    font-size: 42px;
+    margin: 28px 0 16px;
+    color: #4d8158;
+}
+
+.category-card h3 {
+    font-size: 20px;
+    margin-bottom: 9px;
+}
+
+.category-card p {
+    font-size: 12px;
+    color: #78847a;
+    line-height: 1.6;
+}
+
+.plastic { border-top: 4px solid #77a96e; }
+.paper { border-top: 4px solid #c8a66b; }
+.metal { border-top: 4px solid #8298a1; }
+.glass { border-top: 4px solid #74a6a0; }
+.organic { border-top: 4px solid #8eaa60; }
+
+/* ABOUT */
+
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 480px;
+    background: #edf2e9;
+}
+
+.about-image {
+    background:
+        linear-gradient(#153b2b22, #153b2b22),
+        url("https://images.pexels.com/photos/6995380/pexels-photo-6995380.jpeg?auto=compress&cs=tinysrgb&w=1200")
+        center / cover no-repeat;
+}
+
+.about-content {
+    padding: 75px 12%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.about-content h2 {
+    font-size: 37px;
+    line-height: 1.2;
+    margin: 18px 0;
+    letter-spacing: -1px;
+}
+
+.about-content p {
+    color: #6c7d70;
+    font-size: 14px;
+    line-height: 1.9;
+    margin: 8px 0;
+}
+
+.text-link {
+    color: #28633d;
+    font-weight: 800;
+    text-decoration: none;
+    margin-top: 22px;
+    font-size: 14px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #153b2b;
+    color: #dce9de;
+    padding: 40px 7%;
+    text-align: center;
+}
+
+footer .logo {
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+footer p {
+    font-size: 13px;
+    margin-bottom: 20px;
+    color: #c0d4c3;
+}
+
+footer small {
+    font-size: 11px;
+    color: #9eb4a1;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+    .category-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    header {
+        padding: 0 4%;
+    }
+
+    nav {
+        gap: 15px;
+    }
+}
+
+@media (max-width: 700px) {
+    header {
+        height: auto;
+        padding: 20px;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .nav-button {
+        display: none;
+    }
+
+    .hero {
+        min-height: 570px;
+        padding: 65px 7%;
+        background-position: 58% center;
+    }
+
+    .hero h1 {
+        font-size: 52px;
+    }
+
+    .intro-strip {
+        grid-template-columns: 1fr;
+    }
+
+    .detection,
+    .categories {
+        padding: 65px 5%;
+    }
+
+    .detection-options,
+    .about {
+        grid-template-columns: 1fr;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-image {
+        min-height: 300px;
+    }
+
+    .about-content {
+        padding: 55px 8%;
+    }
+
+    .detection-panel {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 420px) {
+    .category-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    #camera {
+        height: 230px;
+    }
+}
+
+/* =====================================
+   ECOSORT AI - ENHANCED PREDICTION UI
+===================================== */
+
+#prediction-output {
+    margin-top: 25px;
+    width: 100%;
+}
+
+.prediction-card {
+    background: #ffffff;
+    border: 1px solid #dfe9dc;
+    border-radius: 14px;
+    padding: 28px;
+    box-shadow: 0 10px 30px rgba(24, 59, 43, 0.07);
+}
+
+.prediction-card > h2 {
+    font-size: 13px;
+    color: #65836b;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.prediction-card > h1 {
+    font-size: clamp(30px, 5vw, 44px);
+    color: #24633d;
+    margin-bottom: 10px;
+    letter-spacing: -1px;
+}
+
+.prediction-card > p {
+    color: #78857a;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+/* INFORMATION SECTIONS */
+
+.waste-bin-info,
+.disposal-instructions {
+    padding: 22px;
+    border-radius: 10px;
+    margin-top: 15px;
+    background: #f1f6ee;
+    border: 1px solid #e1eadc;
+}
+
+.waste-bin-info {
+    border-left: 4px solid #438251;
+}
+
+.disposal-instructions {
+    border-left: 4px solid #c49a50;
+    background: #faf7ef;
+}
+
+.waste-bin-info h3,
+.disposal-instructions h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+    color: #244b32;
+}
+
+.waste-bin-info p,
+.disposal-instructions p {
+    font-size: 14px;
+    color: #657569;
+    line-height: 1.8;
+}
+
+/* WASTE JOURNEY */
+
+.waste-journey {
+    margin-top: 28px;
+    padding: 25px;
+    background: #f5f8f2;
+    border-radius: 12px;
+}
+
+.waste-journey h2 {
+    font-size: 23px;
+    color: #183b2b;
+    margin-bottom: 8px;
+}
+
+.journey-intro {
+    font-size: 13px;
+    color: #78857a;
+    margin-bottom: 24px;
+    line-height: 1.6;
+}
+
+.waste-journey ol {
+    list-style: none;
+    counter-reset: journey;
+    display: grid;
+    gap: 15px;
+}
+
+.waste-journey li {
+    counter-increment: journey;
+    position: relative;
+    padding: 17px 18px 17px 58px;
+    background: #ffffff;
+    border: 1px solid #e5ebe1;
+    border-radius: 9px;
+    color: #657569;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.waste-journey li::before {
+    content: counter(journey);
+    position: absolute;
+    left: 17px;
+    top: 17px;
+    width: 27px;
+    height: 27px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #dcebd9;
+    color: #24633d;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.waste-journey li::first-line {
+    color: #244b32;
+    font-weight: 700;
+}
+
+/* MOBILE PREDICTION UI */
+
+@media (max-width: 600px) {
+
+    .prediction-card {
+        padding: 17px;
+    }
+
+    .waste-bin-info,
+    .disposal-instructions,
+    .waste-journey {
+        padding: 17px;
+    }
+
+    .waste-journey h2 {
+        font-size: 20px;
+    }
+
+    .waste-journey li {
+        padding: 15px 12px 15px 48px;
+    }
+
+    .waste-journey li::before {
+        left: 11px;
+        top: 15px;
+    }
+}
+
+/* =====================================
+   ECOSORT AI - INTERACTIVE WASTE GUIDE
+===================================== */
+
+/* CLICKABLE CATEGORY CARDS */
+
+.category-card {
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.category-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.09);
+}
+
+.card-link {
+    display: inline-block;
+    margin-top: 15px;
+    color: #24633d;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+
+/* CATEGORY DETAILS PANEL */
+
+.category-details {
+    position: relative;
+    max-width: 1000px;
+    margin: 40px auto 0;
+    padding: 35px;
+    background: #ffffff;
+    border: 1px solid #dce8d9;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(24, 59, 43, 0.07);
+    animation: guideAppear 0.35s ease;
+}
+
+.category-details[hidden] {
+    display: none;
+}
+
+@keyframes guideAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* PANEL HEADING */
+
+.category-details h2 {
+    color: #24633d;
+    font-size: 30px;
+    margin: 12px 0;
+}
+
+.category-details h3 {
+    color: #244b32;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.category-details p {
+    color: #657569;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* INFORMATION CARDS */
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.detail-grid > div {
+    background: #f5f8f2;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #e7eee3;
+    transition: transform 0.2s ease;
+}
+
+.detail-grid > div:hover {
+    transform: translateY(-3px);
+}
+
+
+/* CLOSE BUTTON */
+
+.close-details {
+    position: absolute;
+    right: 18px;
+    top: 18px;
+    border: none;
+    background: #edf4eb;
+    color: #244b32;
+    padding: 9px 13px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 17px;
+    transition: background 0.2s ease;
+}
+
+.close-details:hover {
+    background: #dcebd9;
+}
+
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+    .category-details {
+        padding: 22px;
+        margin: 25px 10px;
+    }
+
+    .category-details h2 {
+        font-size: 23px;
+    }
+
+    .detail-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .detail-grid > div {
+        padding: 16px;
+    }
+
+    .close-details {
+        right: 12px;
+        top: 12px;
+    }
+
+}
+
+/* =====================================
+   ECOSORT AI - WASTE STATISTICS
+===================================== */
+
+.statistics {
+    padding: 90px 8%;
+    background: #f4f7f1;
+}
+
+.statistics .section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.statistics-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 18px;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.stat-card {
+    background: #ffffff;
+    padding: 28px 20px;
+    border-radius: 14px;
+    border: 1px solid #e1eadd;
+    text-align: center;
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 25px rgba(24, 59, 43, 0.09);
+}
+
+.stat-icon {
+    display: block;
+    font-size: 36px;
+    margin-bottom: 18px;
+}
+
+.stat-card h3 {
+    color: #244b32;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.stat-card p {
+    color: #718075;
+    font-size: 13px;
+    line-height: 1.7;
+    min-height: 65px;
+}
+
+.stat-label {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 7px 12px;
+    background: #eaf2e7;
+    color: #24633d;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.statistics-note {
+    text-align: center;
+    margin: 30px auto 0;
+    color: #78857a;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* TABLET RESPONSIVENESS */
+
+@media (max-width: 1000px) {
+
+    .statistics-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+}
+
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+    .statistics {
+        padding: 60px 6%;
+    }
+
+    .statistics-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 22px 13px;
+    }
+
+    .stat-card h3 {
+        font-size: 17px;
+    }
+
+    .stat-card p {
+        font-size: 12px;
+        min-height: 75px;
+    }
+
+    .stat-icon {
+        font-size: 30px;
+    }
+
+}
+
+/* =====================================
+   ECOSORT AI - STATISTICS DESIGN
+===================================== */
+
+.statistics {
+    padding: 90px 8%;
+    background: #f3f7f1;
+}
+
+.statistics .section-heading {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 50px;
+}
+
+.statistics-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 18px;
+    max-width: 1300px;
+    margin: auto;
+}
+
+.stat-card {
+    position: relative;
+    background: #ffffff;
+    padding: 28px 20px;
+    border: 1px solid #e1eadd;
+    border-radius: 15px;
+    cursor: pointer;
+    text-align: left;
+    overflow: hidden;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(24, 59, 43, 0.12);
+    border-color: #8eaf8d;
+}
+
+.stat-icon {
+    display: block;
+    font-size: 34px;
+    margin-bottom: 22px;
+}
+
+.stat-number {
+    position: absolute;
+    top: 25px;
+    right: 20px;
+    color: #dce8d9;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.stat-card h3 {
+    color: #244b32;
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.stat-card p {
+    color: #718075;
+    font-size: 13px;
+    line-height: 1.7;
+    min-height: 65px;
+}
+
+.stat-label {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 7px 12px;
+    background: #eaf2e7;
+    color: #24633d;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.stat-card .card-link {
+    display: block;
+    margin-top: 22px;
+    color: #24633d;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.statistics-details {
+    position: relative;
+    max-width: 1000px;
+    margin: 45px auto 0;
+    padding: 38px;
+    background: #ffffff;
+    border: 1px solid #dce8d9;
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(24, 59, 43, 0.07);
+    animation: statisticsAppear 0.35s ease;
+}
+
+.statistics-details[hidden] {
+    display: none;
+}
+
+.statistics-details h2 {
+    color: #24633d;
+    font-size: 29px;
+    margin: 12px 0;
+}
+
+.statistics-details > p {
+    color: #657569;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.statistics-details .detail-grid {
+    margin-top: 25px;
+}
+
+.statistics-details .detail-grid > div {
+    background: #f5f8f2;
+    padding: 20px;
+    border-radius: 11px;
+    border: 1px solid #e7eee3;
+}
+
+.statistics-details .detail-grid h3 {
+    color: #244b32;
+}
+
+.statistics-details .detail-grid p {
+    color: #657569;
+    line-height: 1.8;
+}
+
+.statistics-note {
+    text-align: center;
+    margin: 30px auto 0;
+    color: #78857a;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+@keyframes statisticsAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* TABLET */
+
+@media (max-width: 1100px) {
+    .statistics-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+
+    .statistics {
+        padding: 60px 6%;
+    }
+
+    .statistics-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 22px 15px;
+    }
+
+    .stat-card h3 {
+        font-size: 16px;
+    }
+
+    .stat-card p {
+        font-size: 12px;
+        min-height: 75px;
+    }
+
+    .stat-number {
+        font-size: 18px;
+    }
+
+    .statistics-details {
+        padding: 23px;
+    }
+
+    .statistics-details h2 {
+        font-size: 23px;
+    }
+}
+
+@media (max-width: 380px) {
+    .statistics-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =================================
+   ECOSORT AI - MOBILE RESPONSIVENESS
+================================= */
+
+/* Tablets */
+@media (max-width: 900px) {
+    .container {
+        width: 90%;
+    }
+
+    .hero {
+        padding: 60px 20px;
+    }
+
+    .statistics-grid,
+    .waste-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Mobile phones */
+@media (max-width: 600px) {
+
+    body {
+        overflow-x: hidden;
+    }
+
+    .container {
+        width: 92%;
+    }
+
+    header {
+        padding: 15px 0;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    .hero {
+        padding: 45px 15px;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    section {
+        padding: 45px 0;
+    }
+
+    .statistics-grid,
+    .waste-grid,
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-card,
+    .waste-card {
+        width: 100%;
+    }
+
+    video,
+    canvas,
+    #preview-image {
+        max-width: 100%;
+        height: auto;
+    }
+
+    button {
+        max-width: 100%;
+    }
+
+    .detection-history {
+        padding: 15px;
+    }
+
+    footer {
+        text-align: center;
+    }
+}

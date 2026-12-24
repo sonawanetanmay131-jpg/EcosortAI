@@ -1,0 +1,515 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="EcoSort AI identifies plastic, paper, metal, glass and organic waste using artificial intelligence.">
+
+    <title>EcoSort AI | Smart Waste Segregation</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+    <a class="logo" href="#home">♻️ EcoSort <span>AI</span></a>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#detection">AI Detection</a>
+        <a href="#categories">Waste Guide</a>
+        <a href="#statistics">Statistics</a>
+        <a href="#about">About</a>
+    </nav>
+
+    <a class="nav-button" href="#detection">Try Detection ↗</a>
+</header>
+
+<main>
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <span class="eyebrow">SMARTER WASTE. CLEANER FUTURE.</span>
+
+        <h1>
+            Waste less.<br>
+            <span>Sort better.</span><br>
+            Live greener.
+        </h1>
+
+        <p>
+            Identify waste materials using Artificial Intelligence
+            and discover the right way to segregate them.
+        </p>
+
+        <a href="#detection" class="hero-button">
+            Start Sorting <span>→</span>
+        </a>
+
+        <div class="hero-note">
+            <span>●</span> AI-powered waste identification
+        </div>
+
+    </div>
+
+    <div class="hero-caption">
+        RESPONSIBLE DISPOSAL STARTS WITH YOU
+    </div>
+
+</section>
+
+<!-- INTRO STRIP -->
+
+<section class="intro-strip">
+
+    <div>
+        <span class="strip-number">01</span>
+        <strong>Identify</strong>
+        <small>Recognise waste materials</small>
+    </div>
+
+    <div>
+        <span class="strip-number">02</span>
+        <strong>Segregate</strong>
+        <small>Separate different materials</small>
+    </div>
+
+    <div>
+        <span class="strip-number">03</span>
+        <strong>Recycle</strong>
+        <small>Support responsible disposal</small>
+    </div>
+
+</section>
+
+<!-- AI DETECTION SECTION -->
+
+<section class="detection" id="detection">
+
+    <div class="section-heading">
+
+        <span class="eyebrow">YOUR SMART SORTING ASSISTANT</span>
+
+        <h2>Identify your waste</h2>
+
+        <p>
+            Use your camera or upload a photograph.
+            Our AI model will help classify the material
+            and guide you through its waste journey.
+        </p>
+
+    </div>
+
+    <div class="detection-panel">
+
+        <div class="detection-top">
+
+            <div>
+                <span class="live-dot"></span>
+                <strong>Waste Detection Studio</strong>
+            </div>
+
+            <span class="mode-label">5 MATERIAL CATEGORIES</span>
+
+        </div>
+
+        <div class="detection-options">
+
+            <!-- LIVE CAMERA -->
+
+            <div class="option-card">
+
+                <div class="option-icon">◉</div>
+
+                <h3>Live Camera</h3>
+
+                <p>
+                    Show a waste item in front of your webcam
+                    and capture it for AI classification.
+                </p>
+
+                <video id="camera" autoplay playsinline muted></video>
+
+                <p id="camera-status">
+                    Camera is currently off.
+                </p>
+
+                <div class="button-row">
+
+                    <button id="start-camera">Start Camera</button>
+
+                    <button id="capture-image">Capture & Classify</button>
+
+                    <button id="stop-camera">Stop Camera</button>
+
+                </div>
+
+            </div>
+
+            <!-- IMAGE UPLOAD -->
+
+            <div class="option-card upload-card">
+
+                <div class="option-icon">↑</div>
+
+                <h3>Upload an Image</h3>
+
+                <p>
+                    Select a waste photograph from your device
+                    to identify its category.
+                </p>
+
+                <label class="upload-area" for="image-upload">
+
+                    <span class="upload-symbol">＋</span>
+
+                    <strong>Choose an image</strong>
+
+                    <small>JPG, PNG or other supported image</small>
+
+                    <input type="file" id="image-upload" accept="image/*">
+
+                </label>
+
+                <img id="image-preview" alt="Selected waste image preview">
+
+                <p id="upload-status">
+                    No image selected yet.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- AI RESULT PANEL -->
+
+        <div class="result-panel" id="result-panel">
+
+            <div id="prediction-output">
+
+                <span class="result-tag">AI CLASSIFICATION</span>
+
+                <h3>Ready to identify your waste?</h3>
+
+                <p>
+                    Capture an image or upload a photograph.
+                    Your AI prediction, recommended bin,
+                    disposal instructions and recycling journey
+                    will appear here.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- WASTE CATEGORIES -->
+
+<section class="categories" id="categories">
+
+    <div class="section-heading">
+
+        <span class="eyebrow">KNOW YOUR WASTE</span>
+
+        <h2>Five categories. One cleaner planet.</h2>
+
+        <p>
+            Learn to recognise the materials our system
+            is designed to identify. Click a category
+            to explore its waste management guide.
+        </p>
+
+    </div>
+
+    <div class="category-grid">
+
+        <article class="category-card plastic"
+            data-waste-category="plastic"
+            role="button" tabindex="0">
+
+            <span class="category-number">01 / DRY WASTE</span>
+            <div class="material-symbol">♻️</div>
+            <h3>Plastic</h3>
+            <p>Bottles, wrappers and plastic containers.</p>
+            <span class="card-link">Explore Plastic →</span>
+
+        </article>
+
+        <article class="category-card paper"
+            data-waste-category="paper"
+            role="button" tabindex="0">
+
+            <span class="category-number">02 / DRY WASTE</span>
+            <div class="material-symbol">▤</div>
+            <h3>Paper</h3>
+            <p>Newspapers, cardboard and paper sheets.</p>
+            <span class="card-link">Explore Paper →</span>
+
+        </article>
+
+        <article class="category-card metal"
+            data-waste-category="metal"
+            role="button" tabindex="0">
+
+            <span class="category-number">03 / DRY WASTE</span>
+            <div class="material-symbol">▣</div>
+            <h3>Metal</h3>
+            <p>Aluminium cans and metal containers.</p>
+            <span class="card-link">Explore Metal →</span>
+
+        </article>
+
+        <article class="category-card glass"
+            data-waste-category="glass"
+            role="button" tabindex="0">
+
+            <span class="category-number">04 / DRY WASTE</span>
+            <div class="material-symbol">◇</div>
+            <h3>Glass</h3>
+            <p>Glass bottles, jars and containers.</p>
+            <span class="card-link">Explore Glass →</span>
+
+        </article>
+
+        <article class="category-card organic"
+            data-waste-category="organic"
+            role="button" tabindex="0">
+
+            <span class="category-number">05 / WET WASTE</span>
+            <div class="material-symbol">✿</div>
+            <h3>Organic</h3>
+            <p>Fruit peels and vegetable scraps.</p>
+            <span class="card-link">Explore Organic →</span>
+
+        </article>
+
+    </div>
+
+    <!-- INTERACTIVE CATEGORY DETAILS -->
+
+    <div id="category-details" class="category-details" hidden>
+
+        <button id="close-category-details"
+            class="close-details"
+            aria-label="Close waste guide">✕</button>
+
+        <span class="eyebrow">WASTE MANAGEMENT GUIDE</span>
+
+        <h2 id="detail-title"></h2>
+        <p id="detail-description"></p>
+
+        <div class="detail-grid">
+
+            <div>
+                <h3>Common Examples</h3>
+                <p id="detail-examples"></p>
+            </div>
+
+            <div>
+                <h3>Recommended Bin</h3>
+                <p id="detail-bin"></p>
+            </div>
+
+            <div>
+                <h3>How to Prepare It</h3>
+                <p id="detail-preparation"></p>
+            </div>
+
+            <div>
+                <h3>Recycling Process</h3>
+                <p id="detail-process"></p>
+            </div>
+
+            <div>
+                <h3>What Can Be Made?</h3>
+                <p id="detail-products"></p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- NEW INTERACTIVE STATISTICS SECTION -->
+
+<section class="statistics" id="statistics">
+
+    <div class="section-heading">
+
+        <span class="eyebrow">WASTE INSIGHTS & ANALYSIS</span>
+
+        <h2>Discover the impact of waste.</h2>
+
+        <p>
+            Every material has a different environmental impact.
+            Explore each category to understand how waste
+            can be managed more responsibly.
+        </p>
+
+    </div>
+
+    <div class="statistics-grid">
+
+        <article class="stat-card" onclick="showWasteStatistics('plastic')">
+            <span class="stat-icon">♻️</span>
+            <span class="stat-number">01</span>
+            <h3>Plastic Waste</h3>
+            <p>Bottles, packaging and plastic containers.</p>
+            <span class="stat-label">DRY WASTE</span>
+            <span class="card-link">Explore Details →</span>
+        </article>
+
+        <article class="stat-card" onclick="showWasteStatistics('paper')">
+            <span class="stat-icon">📄</span>
+            <span class="stat-number">02</span>
+            <h3>Paper Waste</h3>
+            <p>Newspapers, notebooks and cardboard.</p>
+            <span class="stat-label">DRY WASTE</span>
+            <span class="card-link">Explore Details →</span>
+        </article>
+
+        <article class="stat-card" onclick="showWasteStatistics('metal')">
+            <span class="stat-icon">🔩</span>
+            <span class="stat-number">03</span>
+            <h3>Metal Waste</h3>
+            <p>Aluminium cans and metal containers.</p>
+            <span class="stat-label">DRY WASTE</span>
+            <span class="card-link">Explore Details →</span>
+        </article>
+
+        <article class="stat-card" onclick="showWasteStatistics('glass')">
+            <span class="stat-icon">◇</span>
+            <span class="stat-number">04</span>
+            <h3>Glass Waste</h3>
+            <p>Glass bottles, jars and containers.</p>
+            <span class="stat-label">DRY WASTE</span>
+            <span class="card-link">Explore Details →</span>
+        </article>
+
+        <article class="stat-card" onclick="showWasteStatistics('organic')">
+            <span class="stat-icon">🌱</span>
+            <span class="stat-number">05</span>
+            <h3>Organic Waste</h3>
+            <p>Food scraps, fruit peels and garden waste.</p>
+            <span class="stat-label">WET WASTE</span>
+            <span class="card-link">Explore Details →</span>
+        </article>
+
+    </div>
+
+    <!-- STATISTICS DETAIL PANEL -->
+
+    <div id="statistics-details" class="statistics-details" hidden>
+
+        <button class="close-details"
+            onclick="closeWasteStatistics()"
+            aria-label="Close statistics">✕</button>
+
+        <span class="eyebrow">MATERIAL INSIGHTS</span>
+
+        <h2 id="statistics-title"></h2>
+
+        <p id="statistics-description"></p>
+
+        <div class="detail-grid">
+
+            <div>
+                <h3>Environmental Impact</h3>
+                <p id="statistics-impact"></p>
+            </div>
+
+            <div>
+                <h3>Recycling Process</h3>
+                <p id="statistics-recycling"></p>
+            </div>
+
+            <div>
+                <h3>Proper Disposal</h3>
+                <p id="statistics-disposal"></p>
+            </div>
+
+            <div>
+                <h3>Role of EcoSort AI</h3>
+                <p id="statistics-role"></p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <p class="statistics-note">
+        Explore each category to learn about its environmental
+        impact and responsible waste management.
+        No unverified waste percentages are displayed.
+    </p>
+
+</section>
+
+<!-- ABOUT SECTION -->
+
+<section class="about" id="about">
+
+    <div class="about-image"></div>
+
+    <div class="about-content">
+
+        <span class="eyebrow">ABOUT ECOSORT AI</span>
+
+        <h2>
+            Better segregation begins with better identification.
+        </h2>
+
+        <p>
+            EcoSort AI is a smart waste segregation project
+            that uses image classification to recognise five
+            common waste categories.
+        </p>
+
+        <p>
+            The goal is to make waste identification easier
+            and encourage responsible waste disposal.
+        </p>
+
+        <a href="#detection" class="text-link">
+            Explore AI Detection →
+        </a>
+
+    </div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <a class="logo" href="#home">♻️ EcoSort <span>AI</span></a>
+
+    <p>
+        Smart identification. Responsible segregation.
+        A cleaner tomorrow.
+    </p>
+
+    <small>© 2026 EcoSort AI | Student Project</small>
+
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
