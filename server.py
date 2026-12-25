@@ -33,7 +33,7 @@ def predict():
     image = request.files["image"]
     image_data = base64.b64encode(image.read()).decode("utf-8")
 
-    url = "https://serverless.roboflow.com/trash-talkers-waste-classificati/1"
+    url = "https://classify.roboflow.com/trash-talkers-waste-classificati/1"
     payload = {
         "inputs": {
             "image": {
