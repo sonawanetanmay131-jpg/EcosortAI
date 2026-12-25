@@ -10,9 +10,13 @@ load_dotenv()
 
 app = Flask(__name__)
 
+# Allow requests from your deployed Netlify website
 CORS(app, resources={
     r"/predict": {
-        "origins": ["http://127.0.0.1:5500"]
+        "origins": [
+            "https://jolly-medovik-55e6ad.netlify.app",
+            "http://127.0.0.1:5500"
+        ]
     }
 })
 
@@ -24,6 +28,7 @@ def home():
 
 @app.route("/predict", methods=["POST"])
 def predict():
+
     if not API_KEY:
         return jsonify({"error": "Roboflow API key not found"}), 500
 
@@ -34,28 +39,22 @@ def predict():
     image_data = base64.b64encode(image.read()).decode("utf-8")
 
     url = "https://classify.roboflow.com/trash-talkers-waste-classificati/1"
-    payload = {
-        "inputs": {
-            "image": {
-                "type": "base64",
-                "value": image_data
-            },
-            "classes": "paper, plastic, glass, metal, organic"
-        }
-    }
 
     try:
         response = requests.post(
-    url,
-    data=image_data,
-    headers={
-        "Authorization": f"Bearer {API_KEY}",
-        "Content-Type": "application/x-www-form-urlencoded"
-    },
-    timeout=60
-)
+            url,
+            data=image_data,
+            headers={
+                "Authorization": f"Bearer {API_KEY}",
+                "Content-Type": "application/x-www-form-urlencoded"
+            },
+            timeout=60
+        )
 
-        result = response.json()
+        try:
+            result = response.json()
+        except ValueError:
+            return jsonify({"error": "Invalid response from Roboflow"}), 502
 
         if not response.ok:
             return jsonify({"error": result}), response.status_code
@@ -65,6 +64,6 @@ def predict():
     except requests.RequestException as e:
         return jsonify({"error": str(e)}), 502
 
+
 if __name__ == "__main__":
     app.run(debug=True, port=5000)
-
